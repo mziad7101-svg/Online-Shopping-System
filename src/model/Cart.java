@@ -55,17 +55,17 @@ public class Cart {
             return false;
         }
         CartAction action = undo.pop();
-        if (action.wasAlreadyInCart) {
+        if (action.wasAlreadyInCart()) {
             boolean found = false;
             for (CartItem cartItem : cartItems) {
-                if (cartItem.getProduct().getProductId() == action.product.getProductId()) {
+                if (cartItem.getProduct().getProductId() == action.product().getProductId()) {
 
-                    if (cartItem.getQuantity() < action.quantityChanged) {
+                    if (cartItem.getQuantity() < action.quantityChanged()) {
                         undo.push(action);
                         return false;
                     }
 
-                    cartItem.decreaseQuantity(action.quantityChanged);
+                    cartItem.decreaseQuantity(action.quantityChanged());
                     found = true;
                     break;
                 }
@@ -75,7 +75,7 @@ public class Cart {
                 return false;
             }
         } else {
-            if (!cartItems.removeIf(cartItem -> cartItem.getProduct().getProductId() == action.product.getProductId())) {
+            if (!cartItems.removeIf(cartItem -> cartItem.getProduct().getProductId() == action.product().getProductId())) {
                 undo.push(action);
                 return false;
             }
@@ -91,20 +91,20 @@ public class Cart {
 
         CartAction action = redo.pop();
 
-        if (action.wasAlreadyInCart) {
+        if (action.wasAlreadyInCart()) {
             boolean found = false;
 
             for (CartItem cartItem : cartItems) {
-                if (cartItem.getProduct().getProductId() == action.product.getProductId()) {
+                if (cartItem.getProduct().getProductId() == action.product().getProductId()) {
 
-                    int remaining = action.product.getStock() - cartItem.getQuantity();
+                    int remaining = action.product().getStock() - cartItem.getQuantity();
 
-                    if (action.quantityChanged > remaining) {
+                    if (action.quantityChanged() > remaining) {
                         redo.push(action);
                         return false;
                     }
 
-                    cartItem.increaseQuantity(action.quantityChanged);
+                    cartItem.increaseQuantity(action.quantityChanged());
                     found = true;
                     break;
                 }
@@ -117,18 +117,18 @@ public class Cart {
 
         } else {
             for (CartItem cartItem : cartItems) {
-                if (cartItem.getProduct().getProductId() == action.product.getProductId()) {
+                if (cartItem.getProduct().getProductId() == action.product().getProductId()) {
                     redo.push(action);
                     return false;
                 }
             }
 
-            if (action.quantityChanged > action.product.getStock()) {
+            if (action.quantityChanged() > action.product().getStock()) {
                 redo.push(action);
                 return false;
             }
 
-            CartItem cartItem = new CartItem(action.product, action.quantityChanged);
+            CartItem cartItem = new CartItem(action.product(), action.quantityChanged());
 
             cartItems.add(cartItem);
         }
