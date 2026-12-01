@@ -34,26 +34,9 @@ public class Main {
         Product p19 = new Product(19, "Router", 1800, 13);
         Product p20 = new Product(20, "Game Controller", 2500, 8);
 
-        shoppingSystem.addProduct(p1);
-        shoppingSystem.addProduct(p2);
-        shoppingSystem.addProduct(p3);
-        shoppingSystem.addProduct(p4);
-        shoppingSystem.addProduct(p5);
-        shoppingSystem.addProduct(p6);
-        shoppingSystem.addProduct(p7);
-        shoppingSystem.addProduct(p8);
-        shoppingSystem.addProduct(p9);
-        shoppingSystem.addProduct(p10);
-        shoppingSystem.addProduct(p11);
-        shoppingSystem.addProduct(p12);
-        shoppingSystem.addProduct(p13);
-        shoppingSystem.addProduct(p14);
-        shoppingSystem.addProduct(p15);
-        shoppingSystem.addProduct(p16);
-        shoppingSystem.addProduct(p17);
-        shoppingSystem.addProduct(p18);
-        shoppingSystem.addProduct(p19);
-        shoppingSystem.addProduct(p20);
+        List.of(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10,
+                        p11, p12, p13, p14, p15, p16, p17, p18, p19, p20)
+                .forEach(shoppingSystem::addProduct);
 
         System.out.println("Welcome to Online Shopping System");
 
