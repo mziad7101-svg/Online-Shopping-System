@@ -1,3 +1,5 @@
+import Payment.Payment;
+import Payment.PaymentFactory;
 import model.*;
 
 import java.util.*;
@@ -471,9 +473,9 @@ public class Main {
                             while (true) {
                                 String cardNumber = input.nextLine();
                                 if (cardNumber.matches("[0-9]{" + CARD_NUMBER_LENGTH + "}")) {
-                                    CreditCardPayment creditCardPayment = new CreditCardPayment(cardNumber);
+                                    Payment payment = PaymentFactory.createPayment(choice4, cardNumber);
 
-                                    boolean creditResult = order.processPayment(creditCardPayment);
+                                    boolean creditResult = order.processPayment(payment);
 
                                     if (creditResult) {
                                         System.out.println("Payment successful.");
@@ -491,9 +493,9 @@ public class Main {
                             break;
 
                         case 2:
-                            CashOnDelivery cashOnDelivery = new CashOnDelivery();
+                            Payment payment = PaymentFactory.createPayment(choice4, null);
 
-                            boolean cashResult = order.processPayment(cashOnDelivery);
+                            boolean cashResult = order.processPayment(payment);
 
                             if (cashResult) {
                                 System.out.println("Payment successful.");
