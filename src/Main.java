@@ -6,6 +6,30 @@ import Payment.CreditCardPayment;
 import Payment.CashOnDelivery;
 
 public class Main {
+
+
+    private static void printCart(Cart cart) {
+        if (cart.getCartItems().isEmpty()) {
+            System.out.println("Your cart is empty.");
+        } else {
+
+            System.out.println("=============== YOUR CART ===============");
+
+            for (CartItem item : cart.getCartItems()) {
+                System.out.println(
+                        "Product: " + item.getProduct().getProductName()
+                                + " | Quantity: " + item.getQuantity()
+                                + " | Price: " + item.getProduct().getPriceOfProduct()
+                );
+            }
+
+            System.out.println("Total Price: " + cart.calculateTotalPrice());
+
+            System.out.println("=========================================");
+        }
+
+    }
+
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
@@ -370,25 +394,9 @@ public class Main {
                     }
                 }
             } while (addAnother == 1 || !productAdded);
-            if (customer.getCart().getCartItems().isEmpty()) {
-                System.out.println("Your cart is empty.");
-            } else {
-                System.out.println("=============== YOUR CART ===============");
+            printCart(customer.getCart());
 
-                for (CartItem item : customer.getCart().getCartItems()) {
-                    System.out.println(
-                            "Product: " + item.getProduct().getProductName()
-                                    + " | Quantity: " + item.getQuantity()
-                                    + " | Price: " + item.getProduct().getPriceOfProduct()
-                    );
-                }
 
-                System.out.println(
-                        "Total Price: " + customer.getCart().calculateTotalPrice()
-                );
-
-                System.out.println("=========================================");
-            }
             boolean z = false;
             while (!z) {
                 System.out.println("1. Undo Last Action.");
@@ -402,25 +410,8 @@ public class Main {
                         case 1:
                             if (customer.getCart().undoLastAction()) {
                                 System.out.println("Last action undone successfully.");
-                                if (customer.getCart().getCartItems().isEmpty()) {
-                                    System.out.println("Your cart is empty.");
-                                } else {
-                                    System.out.println("=============== YOUR CART ===============");
+                                printCart(customer.getCart());
 
-                                    for (CartItem item : customer.getCart().getCartItems()) {
-                                        System.out.println(
-                                                "Product: " + item.getProduct().getProductName()
-                                                        + " | Quantity: " + item.getQuantity()
-                                                        + " | Price: " + item.getProduct().getPriceOfProduct()
-                                        );
-                                    }
-
-                                    System.out.println(
-                                            "Total Price: " + customer.getCart().calculateTotalPrice()
-                                    );
-
-                                    System.out.println("=========================================");
-                                }
                             } else {
                                 System.out.println("Nothing to undo.");
                             }
@@ -428,25 +419,7 @@ public class Main {
                         case 2:
                             if (customer.getCart().redoLastAction()) {
                                 System.out.println("Last action redone successfully.");
-                                if (customer.getCart().getCartItems().isEmpty()) {
-                                    System.out.println("Your cart is empty.");
-                                } else {
-                                    System.out.println("=============== YOUR CART ===============");
-
-                                    for (CartItem item : customer.getCart().getCartItems()) {
-                                        System.out.println(
-                                                "Product: " + item.getProduct().getProductName()
-                                                        + " | Quantity: " + item.getQuantity()
-                                                        + " | Price: " + item.getProduct().getPriceOfProduct()
-                                        );
-                                    }
-
-                                    System.out.println(
-                                            "Total Price: " + customer.getCart().calculateTotalPrice()
-                                    );
-
-                                    System.out.println("=========================================");
-                                }
+                                printCart(customer.getCart());
                             } else {
                                 System.out.println("Nothing to redo.");
                             }
@@ -570,8 +543,5 @@ public class Main {
             System.out.println("Payment Status: " + order.getOrderStatus());
             System.out.println("=================================");
         }
-
     }
-
 }
-
