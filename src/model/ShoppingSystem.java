@@ -11,6 +11,7 @@ public class ShoppingSystem {
     private HashSet<String> emails = new HashSet<>();
     private Queue<Order> pendingOrders = new ArrayDeque<>();
     private static final Comparator<Product> byPrice = Comparator.comparingDouble(Product::getPriceOfProduct).reversed();
+    private static final int TOP_PRODUCT_LIMIT = 3;
 
     public void addProduct(Product product) {
         if (product == null) {
@@ -140,7 +141,7 @@ public class ShoppingSystem {
     public ArrayList<Product> getTop3ExpensiveProducts() {
         PriorityQueue<Product> productPriorityQueue = new PriorityQueue<>(Comparator.comparingDouble(Product::getPriceOfProduct));
         for (Product p : products.values()) {
-            if (productPriorityQueue.size() < 3) {
+            if (productPriorityQueue.size() < TOP_PRODUCT_LIMIT) {
                 productPriorityQueue.offer(p);
             } else {
                 if (productPriorityQueue.peek().getPriceOfProduct() < p.getPriceOfProduct()) {
@@ -157,7 +158,7 @@ public class ShoppingSystem {
     public ArrayList<Product> getTop3CheapestProducts() {
         PriorityQueue<Product> productPriorityQueue = new PriorityQueue<>(Comparator.comparingDouble(Product::getPriceOfProduct).reversed());
         for (Product p : products.values()) {
-            if (productPriorityQueue.size() < 3) {
+            if (productPriorityQueue.size() < TOP_PRODUCT_LIMIT) {
                 productPriorityQueue.offer(p);
             } else {
                 if (productPriorityQueue.peek().getPriceOfProduct() > p.getPriceOfProduct()) {

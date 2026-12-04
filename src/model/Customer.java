@@ -7,6 +7,7 @@ public class Customer extends User {
     private Cart cart;
     private Deque<Product> recentlySearchedProducts = new ArrayDeque<>();
     private ArrayList<Order> orderHistoryArrayList = new ArrayList<>();
+    private static final int RECENT_SEARCH_LIMIT = 5;
 
     public Customer(String address, int id, String name, String email) {
         super(id, name, email);
@@ -38,7 +39,7 @@ public class Customer extends User {
         }
         recentlySearchedProducts.removeIf(p -> p.getProductId() == product.getProductId());
         recentlySearchedProducts.addLast(product);
-        if (recentlySearchedProducts.size() > 5) {
+        if (recentlySearchedProducts.size() > RECENT_SEARCH_LIMIT) {
             recentlySearchedProducts.pollFirst();
         }
     }
