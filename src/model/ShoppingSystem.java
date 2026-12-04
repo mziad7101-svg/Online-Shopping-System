@@ -130,7 +130,7 @@ public class ShoppingSystem {
             return Optional.empty();
         }
         for (Customer customer : customers.values()) {
-            if (customer.getEmail().equalsIgnoreCase(email)) {
+            if (customer.getEmail().equals(email)) {
                 return Optional.of(customer);
             }
         }

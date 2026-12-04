@@ -102,19 +102,22 @@ public class Main {
                                 }
                             }
                             String email;
-
                             while (true) {
                                 System.out.println("Enter your Email:");
                                 email = input.nextLine();
 
-                                if (email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
-                                    break;
+                                if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+                                    System.out.println("Invalid email!");
+                                    System.out.println("Please enter a valid email.");
+                                    continue;
                                 }
 
-                                System.out.println("Invalid email!");
-                                System.out.println("Please enter a valid email.");
-                            }
-                            while (true) {
+                                if (shoppingSystem.findCustomerByEmail(email).isPresent()) {
+                                    System.out.println("This email is already registered.");
+                                    System.out.println("Please enter a different email:");
+                                    continue;
+                                }
+
                                 customer = new Customer(address, nextCustomerId, name, email);
 
                                 try {
@@ -123,20 +126,8 @@ public class Main {
                                     nextCustomerId++;
                                     break;
                                 } catch (IllegalArgumentException e) {
-                                    System.out.println("This email is already registered.");
-                                    System.out.println("Please enter a different email:");
-                                    while (true) {
-                                        email = input.nextLine();
-
-                                        if (email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
-                                            break;
-                                        }
-
-                                        System.out.println("Invalid email!");
-                                        System.out.println("Please enter a valid email.");
-                                    }
+                                    System.out.println(e.getMessage());
                                 }
-
                             }
                             break;
                         case 2:
