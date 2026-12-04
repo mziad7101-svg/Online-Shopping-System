@@ -6,7 +6,7 @@ import Payment.CreditCardPayment;
 import Payment.CashOnDelivery;
 
 public class Main {
-
+    private static final int CARD_NUMBER_LENGTH = 16;
 
     private static void printCart(Cart cart) {
         if (cart.getCartItems().isEmpty()) {
@@ -479,7 +479,7 @@ public class Main {
                             System.out.println("Enter your card number:");
                             while (true) {
                                 String cardNumber = input.nextLine();
-                                if (cardNumber.matches("[0-9]{16}")) {
+                                if (cardNumber.matches("[0-9]{" + CARD_NUMBER_LENGTH + "}")) {
                                     CreditCardPayment creditCardPayment = new CreditCardPayment(cardNumber);
 
                                     boolean creditResult = order.processPayment(creditCardPayment);
