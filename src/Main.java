@@ -6,6 +6,7 @@ import java.util.*;
 
 import Payment.CreditCardPayment;
 import Payment.CashOnDelivery;
+import service.CheckoutService;
 
 public class Main {
     private static final int CARD_NUMBER_LENGTH = 16;
@@ -36,6 +37,7 @@ public class Main {
 
         Scanner input = new Scanner(System.in);
         ShoppingSystem shoppingSystem = new ShoppingSystem();
+        CheckoutService checkoutService = new CheckoutService();
         int nextCustomerId = 1;
         int nextOrderId = 1;
         Customer customer = null;
@@ -475,12 +477,10 @@ public class Main {
                                 if (cardNumber.matches("[0-9]{" + CARD_NUMBER_LENGTH + "}")) {
                                     Payment payment = PaymentFactory.createPayment(choice4, cardNumber);
 
-                                    boolean creditResult = order.processPayment(payment);
+                                    boolean creditResult = checkoutService.processCheckout(order, payment, customer);
 
                                     if (creditResult) {
                                         System.out.println("Payment successful.");
-                                        customer.addOrderToHistory(order);
-                                        customer.getCart().clearCart();
                                         paymentSuccessful = true;
                                     } else {
                                         System.out.println("Payment failed.");
@@ -495,12 +495,10 @@ public class Main {
                         case 2:
                             Payment payment = PaymentFactory.createPayment(choice4, null);
 
-                            boolean cashResult = order.processPayment(payment);
+                            boolean cashResult = checkoutService.processCheckout(order, payment, customer);
 
                             if (cashResult) {
                                 System.out.println("Payment successful.");
-                                customer.addOrderToHistory(order);
-                                customer.getCart().clearCart();
                                 paymentSuccessful = true;
                             } else {
                                 System.out.println("Payment failed.");
