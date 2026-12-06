@@ -5,8 +5,8 @@ import model.*;
 import java.util.*;
 
 import Payment.CreditCardPayment;
-import Payment.CashOnDelivery;
 import service.CheckoutService;
+import service.ShoppingSystem;
 
 public class Main {
 

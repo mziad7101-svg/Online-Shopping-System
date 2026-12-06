@@ -1,8 +1,8 @@
-package model;
+package service;
 
-import service.ProductManager;
-import service.CustomerManager;
-import service.OrderManager;
+import model.Customer;
+import model.Order;
+import model.Product;
 
 import java.util.Optional;
 import java.util.ArrayList;
