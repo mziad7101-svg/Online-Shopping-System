@@ -2,7 +2,7 @@ package Payment;
 
 public class CreditCardPayment implements Payment {
     private String cardNumber;
-    private static final int CARD_NUMBER_LENGTH = 16;
+    public static final int CARD_NUMBER_LENGTH = 16;
 
     public CreditCardPayment(String cardNumber) {
         if (cardNumber == null) {
