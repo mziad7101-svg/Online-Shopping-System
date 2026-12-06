@@ -1,6 +1,6 @@
 # Online Shopping System
 
-A console-based Online Shopping System built using Java and Object-Oriented Programming (OOP) concepts.
+A console-based Online Shopping System built using Java 25 and Object-Oriented Programming (OOP) concepts.
 
 The application allows customers to register, log in, browse and search products, filter products by different criteria, manage their shopping carts, undo and redo cart additions, and place orders using simulated payment methods.
 
@@ -35,7 +35,7 @@ The application allows customers to register, log in, browse and search products
 - **Abstraction:** The abstract `User` class provides shared user information.
 - **Interfaces:** The `Payment` interface defines the payment operation.
 - **Functional Interfaces:** The `Payment` interface is marked with `@FunctionalInterface`.
-- **Composition:** Classes such as `Customer`, `Cart`, `CartItem`, and `Order` work together to represent shopping relationships.
+- **Composition:** Customer owns a Cart, Cart contains CartItems, and Order creates independent CartItem objects based on the customer's cart.
 - **Method Overriding:** Used in methods such as `toString()` and payment implementations.
 - **Enums:** `OrderStatus` represents order states.
 
@@ -65,9 +65,22 @@ The application allows customers to register, log in, browse and search products
 - **Optional:** Used in product and customer lookup methods to represent values that may be unavailable instead of returning `null`.
 - **Iterator:** Used to traverse recently searched products.
 - **`descendingIterator()`:** Displays recent searches from newest to oldest.
-- **`Comparator`:** Defines product ordering by price and name, and ordering for top-three product selection.
-- **`Collections.sort()`:** Used for sorting collections.
-- **`StringBuilder`:** Used to build the order summary in `Order.toString()`.
+- **Comparator:** Defines product ordering by price and name, and ordering for top-three product selection.
+- **List Sorting:** Uses the `List.sort()` method to sort collections.
+- **StringBuilder:** Used to build the order summary in `Order.toString()`.
+
+## Software Design Principles
+
+- **Single Responsibility Principle (SRP):** Separating responsibilities across service and manager classes.
+- **Separation of Concerns:** Organizing the application into model, service, and payment packages.
+- **DRY (Don't Repeat Yourself):** Reducing unnecessary code duplication.
+- **Reduced Coupling:** Organizing dependencies between application components.
+
+## Design Patterns
+
+- **Strategy Pattern:** Different payment methods implement the `Payment` interface, allowing payment behavior to vary.
+- **Factory Pattern:** `PaymentFactory` creates the selected payment implementation.
+- **Facade Pattern:** `ShoppingSystem` provides a simplified interface to application services.
 
 ## Payment Methods
 
@@ -94,7 +107,7 @@ Simulates successful payment confirmation for Cash On Delivery.
 9. The order is added to the customer's order history.
 10. The cart is cleared after successful payment.
 
-A FIFO queue for pending-order processing is implemented in `ShoppingSystem`, but it is not yet integrated into the main console flow.
+A FIFO queue for pending-order processing is implemented, but it is not yet integrated into the main console flow.
 
 ## Project Structure
 
@@ -113,36 +126,46 @@ OSS/
 │   │   ├── Order.java
 │   │   ├── OrderStatus.java
 │   │   ├── Product.java
-│   │   ├── ShoppingSystem.java
 │   │   └── User.java
+│   ├── service/
+│   │   ├── ShoppingSystem.java
+│   │   ├── ProductManager.java
+│   │   ├── CustomerManager.java
+│   │   ├── OrderManager.java
+│   │   └── CheckoutService.java
 │   └── Payment/
 │       ├── CashOnDelivery.java
 │       ├── CreditCardPayment.java
-│       └── Payment.java
+│       ├── Payment.java
+│       └── PaymentFactory.java
 └── lib/
 ```
 
 ## Technologies Used
 
-- Java
+- Java 25 (Eclipse Temurin JDK 25.0.4)
 - Java Collections Framework
 - Object-Oriented Programming
-- Data Structures
+- Data Structures and Algorithms
 - Lambda Expressions
 - Functional Interfaces
 - Java Stream API
 - IntelliJ IDEA
-- Visual Studio Code
-
-**Configured Java version:** Temurin JDK 25 in the inspected IntelliJ project settings.
+- Git & GitHub
 
 ## How to Run
 
-1. Install and configure a compatible JDK.
-2. Open the project in IntelliJ IDEA.
-3. Open `Main.java` inside the `src` directory.
-4. Run the `main()` method.
-5. Follow the console menu to register, browse products, filter products, manage the cart, and place an order.
+1. Install and configure JDK 25.
+2. Clone the repository:
+
+```bash
+git clone https://github.com/mziad7101-svg/Online-Shopping-System.git
+```
+
+3. Open the project in IntelliJ IDEA.
+4. Open `Main.java` inside the `src` directory.
+5. Run the `main()` method.
+6. Follow the console menu to register, browse products, filter products, manage the cart, and place an order.
 
 The project currently uses IDE configuration rather than a documented Maven or Gradle build setup.
 
@@ -155,7 +178,7 @@ The project currently uses IDE configuration rather than a documented Maven or G
 - `Admin` exists as a class, but administrative operations are not available through the console.
 - Email validation is basic and does not verify that an email address exists.
 - Cart undo and redo support additions only.
-- No automated Java test files were found in the inspected source.
+- No automated Java test files are currently included.
 
 ## Learning Objectives
 
@@ -173,11 +196,12 @@ This project was developed to practice:
 - PriorityQueue for top-three product selection.
 - Interfaces and polymorphism.
 - Order and payment flow management.
+- Software Design Principles and Design Patterns.
+- Git, GitHub, branching, and Pull Requests.
 
 ## Future Improvements
 
 - Add database persistence.
-- Improve email validation and normalize email addresses.
 - Add password-based authentication.
 - Integrate a real payment gateway.
 - Add automated unit tests.
@@ -187,4 +211,8 @@ This project was developed to practice:
 
 ## Author
 
-Developed as a Java learning project to practice Object-Oriented Programming, Java Collections, Data Structures, and the Stream API.
+**Ziad Mohamed**
+
+Computer Science Student | Java Backend Development
+
+[GitHub Profile](https://github.com/mziad7101-svg)
