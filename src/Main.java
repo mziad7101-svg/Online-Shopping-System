@@ -477,7 +477,7 @@ public class Main {
                                 if (cardNumber.matches("[0-9]{" + CARD_NUMBER_LENGTH + "}")) {
                                     Payment payment = PaymentFactory.createPayment(choice4, cardNumber);
 
-                                    boolean creditResult = checkoutService.processCheckout(order, payment, customer);
+                                    boolean creditResult = checkoutService.processCheckout(order, payment);
 
                                     if (creditResult) {
                                         System.out.println("Payment successful.");
@@ -495,7 +495,7 @@ public class Main {
                         case 2:
                             Payment payment = PaymentFactory.createPayment(choice4, null);
 
-                            boolean cashResult = checkoutService.processCheckout(order, payment, customer);
+                            boolean cashResult = checkoutService.processCheckout(order, payment);
 
                             if (cashResult) {
                                 System.out.println("Payment successful.");
