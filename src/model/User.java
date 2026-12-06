@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Locale;
+
 public abstract class User {
     private int id;
     private String name;
@@ -17,7 +19,7 @@ public abstract class User {
         }
         this.id = id;
         this.name = name;
-        this.email = email;
+        this.email = email.trim().toLowerCase(Locale.ROOT);
     }
 
     public int getId() {

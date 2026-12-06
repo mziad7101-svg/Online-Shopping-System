@@ -4,6 +4,7 @@ import model.Customer;
 
 import java.util.LinkedHashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Optional;
 
 public class CustomerManager {
@@ -30,6 +31,7 @@ public class CustomerManager {
         if (email == null) {
             return Optional.empty();
         }
+        email = email.trim().toLowerCase(Locale.ROOT);
         for (Customer customer : customers.values()) {
             if (customer.getEmail().equals(email)) {
                 return Optional.of(customer);
