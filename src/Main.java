@@ -9,7 +9,7 @@ import Payment.CashOnDelivery;
 import service.CheckoutService;
 
 public class Main {
-    private static final int CARD_NUMBER_LENGTH = 16;
+
 
     private static void printCart(Cart cart) {
         if (cart.getCartItems().isEmpty()) {
@@ -474,7 +474,7 @@ public class Main {
                             System.out.println("Enter your card number:");
                             while (true) {
                                 String cardNumber = input.nextLine();
-                                if (cardNumber.matches("[0-9]{" + CARD_NUMBER_LENGTH + "}")) {
+                                if (cardNumber.matches("[0-9]{" + CreditCardPayment.CARD_NUMBER_LENGTH + "}")) {
                                     Payment payment = PaymentFactory.createPayment(choice4, cardNumber);
 
                                     boolean creditResult = checkoutService.processCheckout(order, payment);
